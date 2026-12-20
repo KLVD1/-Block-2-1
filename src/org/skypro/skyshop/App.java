@@ -5,10 +5,11 @@ import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.BestResultNotFound;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
-import org.skypro.skyshop.product.Product;
-import org.skypro.skyshop.product.SearchEngine;
 import org.skypro.skyshop.product.Searchable;
 import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.product.SearchEngine;
+
+import java.util.List;
 
 public class App {
     public static void main(String[] args) {
@@ -18,11 +19,37 @@ public class App {
         basket.addProduct(new DiscountedProduct("Ноутбук", 100_000, 15));
         basket.addProduct(new FixPriceProduct("Скрепка"));
         basket.addProduct(new SimpleProduct("Молоко", 80));
+        basket.addProduct(new SimpleProduct("Молоко", 80));
         basket.addProduct(new DiscountedProduct("Наушники", 5_000, 50));
 
+        System.out.println("=== Корзина до удаления ===");
         basket.print();
 
-        SearchEngine engine = new SearchEngine(10);
+        System.out.println("=== Удаление существующего продукта ===");
+        List<org.skypro.skyshop.product.Product> removed = basket.removeProductsByName("Молоко");
+        if (removed.isEmpty()) {
+            System.out.println("Список пуст");
+        } else {
+            System.out.println("Удалённые продукты:");
+            for (org.skypro.skyshop.product.Product product : removed) {
+                System.out.println(product);
+            }
+        }
+        basket.print();
+
+        System.out.println("=== Удаление несуществующего продукта ===");
+        List<org.skypro.skyshop.product.Product> notRemoved = basket.removeProductsByName("Кофемашина");
+        if (notRemoved.isEmpty()) {
+            System.out.println("Список пуст");
+        } else {
+            System.out.println("Удалённые продукты:");
+            for (org.skypro.skyshop.product.Product product : notRemoved) {
+                System.out.println(product);
+            }
+        }
+        basket.print();
+
+        SearchEngine engine = new SearchEngine();
         engine.add(new SimpleProduct("Хлеб", 50));
         engine.add(new DiscountedProduct("Ноутбук", 100_000, 15));
         engine.add(new FixPriceProduct("Скрепка"));
@@ -32,10 +59,10 @@ public class App {
         engine.add(new Article("Ноутбук для учёбы", "Для учёбы достаточно 16 ГБ оперативной памяти."));
         engine.add(new Article("Польза молока", "Молоко богато кальцием и белком."));
 
-        printSearch(engine.search("Хлеб"));
-        printSearch(engine.search("Молок"));
-        printSearch(engine.search("Ноутбук"));
-        printSearch(engine.search("Кофемашина"));
+        printSearch(engine.search("хлеб"));
+        printSearch(engine.search("молок"));
+        printSearch(engine.search("ноутбук"));
+        printSearch(engine.search("кофемашина"));
 
         System.out.println("=== Проверка валидации ===");
         trySimple("", 50);
@@ -62,12 +89,10 @@ public class App {
         }
     }
 
-    private static void printSearch(Searchable[] results) {
+    private static void printSearch(List<Searchable> results) {
         System.out.println("=== Результаты поиска ===");
         for (Searchable result : results) {
-            if (result != null) {
-                System.out.println(result.getStringRepresentation());
-            }
+            System.out.println(result.getStringRepresentation());
         }
     }
 
