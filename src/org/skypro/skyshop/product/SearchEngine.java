@@ -1,50 +1,30 @@
 package org.skypro.skyshop.product;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class SearchEngine {
-
-    private final Searchable[] items;
-    private int count = 0;
-
-    public SearchEngine(int capacity) {
-        this.items = new Searchable[capacity];
-    }
+    private final List<Searchable> items = new ArrayList<>();
 
     public void add(Searchable item) {
-        if (count < items.length) {
-            items[count] = item;
-            count++;
-        } else {
-            System.out.println("Поисковый движок заполнен, объект не добавлен: "
-                    + item.getStringRepresentation());
-        }
+        items.add(item);
     }
 
-    public Searchable[] search(String query) {
-        Searchable[] results = new Searchable[5];
-        int found = 0;
-
+    public List<Searchable> search(String query) {
+        List<Searchable> results = new ArrayList<>();
         for (Searchable item : items) {
-            if (item == null) {
-                continue;
-            }
-            if (item.getSearchTerm().contains(query)) {
-                results[found] = item;
-                found++;
-                if (found == 5) {
-                    break;
-                }
+            if (item.getSearchTerm().toLowerCase().contains(query.toLowerCase())) {
+                results.add(item);
             }
         }
         return results;
     }
+
     public Searchable searchBestResult(String search) throws BestResultNotFound {
         Searchable best = null;
         int bestScore = 0;
 
         for (Searchable item : items) {
-            if (item == null) {
-                continue;
-            }
             int score = countOccurrences(item.getSearchTerm(), search);
             if (score > bestScore) {
                 bestScore = score;
