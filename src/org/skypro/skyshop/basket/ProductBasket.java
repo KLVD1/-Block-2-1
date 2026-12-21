@@ -3,25 +3,26 @@ package org.skypro.skyshop.basket;
 import org.skypro.skyshop.product.Product;
 
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ProductBasket {
-    private final List<Product> products = new ArrayList<>();
+    private final Map<String, List<Product>> products = new LinkedHashMap<>();
 
     public void addProduct(Product product) {
-        products.add(product);
+        List<Product> productList = products.get(product.getName());
+        if (productList == null) {
+            productList = new ArrayList<>();
+            products.put(product.getName(), productList);
+        }
+        productList.add(product);
     }
 
     public List<Product> removeProductsByName(String name) {
-        List<Product> removed = new ArrayList<>();
-        Iterator<Product> iterator = products.iterator();
-        while (iterator.hasNext()) {
-            Product product = iterator.next();
-            if (product.getName().equals(name)) {
-                removed.add(product);
-                iterator.remove();
-            }
+        List<Product> removed = products.remove(name);
+        if (removed == null) {
+            return new ArrayList<>();
         }
         return removed;
     }
@@ -33,11 +34,13 @@ public class ProductBasket {
         }
         int total = 0;
         int specialCount = 0;
-        for (Product product : products) {
-            System.out.println(product);
-            total += product.getPrice();
-            if (product.isSpecial()) {
-                specialCount++;
+        for (List<Product> productList : products.values()) {
+            for (Product product : productList) {
+                System.out.println(product);
+                total += product.getPrice();
+                if (product.isSpecial()) {
+                    specialCount++;
+                }
             }
         }
         System.out.println("Итого: " + total);

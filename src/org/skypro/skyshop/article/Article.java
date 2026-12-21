@@ -25,10 +25,12 @@ public final class Article implements Searchable {
         return title + "\n" + text;
     }
 
+
     @Override
-    public String getName() {
-        return title;
+    public String getStringRepresentation() {
+        return String.format("%s — %s", title, getContentType());
     }
+
 
     @Override
     public String getSearchTerm() {
