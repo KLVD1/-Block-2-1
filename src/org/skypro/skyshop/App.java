@@ -8,10 +8,9 @@ import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.Searchable;
 import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.product.SearchEngine;
-import org.skypro.skyshop.product.Product;
+import java.util.Set;
 
 import java.util.List;
-import java.util.Map;
 
 public class App {
     public static void main(String[] args) {
@@ -91,10 +90,10 @@ public class App {
         }
     }
 
-    private static void printSearch(Map<String, Searchable> results) {
+    private static void printSearch(Set<Searchable> results) {
         System.out.println("=== Результаты поиска ===");
-        for (Map.Entry<String, Searchable> entry : results.entrySet()) {
-            System.out.println(entry.getValue().getStringRepresentation());
+        for (Searchable result : results) {
+            System.out.println(result.getStringRepresentation());
         }
     }
 
